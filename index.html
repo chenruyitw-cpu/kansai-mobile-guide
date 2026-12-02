@@ -363,8 +363,13 @@
       display: flex;
       gap: 8px;
       margin-bottom: 14px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
     }
+    .filter-row::-webkit-scrollbar { display: none; }
     .filter-btn {
+      flex-shrink: 0;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text-muted);
@@ -379,6 +384,53 @@
       border-color: var(--matcha);
       color: #fff;
     }
+
+    /* Transfer Route Cards */
+    .transfer-list { display: flex; flex-direction: column; gap: 12px; }
+    .transfer-step {
+      display: flex;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.84rem;
+    }
+    .transfer-step:last-of-type { border-bottom: none; padding-bottom: 0; }
+    .step-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .photo-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .photo-chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--indigo);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .photo-chip:active { transform: scale(0.97); }
 
     .photo-grid {
       display: grid;
@@ -668,19 +720,21 @@
       <div id="day-content"></div>
     </section>
 
-    <!-- TAB 3: 車站與車輛圖鑑 (20 張圖片 + Lightbox) -->
+    <!-- TAB 3: 車站轉乘與車輛圖鑑 -->
     <section id="tab-transit" class="view-section">
       <div class="card" style="padding:14px 16px;">
-        <span class="section-label">Transit Visualizer</span>
-        <div style="font-size:0.95rem; font-weight:700; color:var(--indigo); margin-bottom:4px;">🚉 車站月台與列車圖鑑 (20張)</div>
-        <p style="font-size:0.78rem; color:var(--text-muted);">點擊任一張照片可全螢幕放大，現場搭車直接比對月台與車身塗裝。</p>
+        <span class="section-label">Transfers &amp; Transit Visualizer</span>
+        <div style="font-size:0.95rem; font-weight:700; color:var(--indigo); margin-bottom:4px;">🚉 關鍵轉乘攻略 ＆ 車站圖鑑</div>
+        <p style="font-size:0.78rem; color:var(--text-muted);">包含機場↔住宿、大阪↔京都跨城路線，點擊圖片標籤可立即放大看月台實景。</p>
       </div>
       <div class="filter-row">
-        <button class="filter-btn active" onclick="filterPhotos('all', this)">全部 (20)</button>
-        <button class="filter-btn" onclick="filterPhotos('platform', this)">車站月台 (13)</button>
-        <button class="filter-btn" onclick="filterPhotos('train', this)">列車外觀 (7)</button>
+        <button class="filter-btn active" onclick="filterTransit('transfers', this)">🔄 轉乘攻略 (4)</button>
+        <button class="filter-btn" onclick="filterTransit('platform', this)">🚉 月台 (13)</button>
+        <button class="filter-btn" onclick="filterTransit('train', this)">🚆 列車 (7)</button>
+        <button class="filter-btn" onclick="filterTransit('all', this)">全部照片 (20)</button>
       </div>
-      <div class="photo-grid" id="photo-grid"></div>
+      <div id="transfer-guide-wrap" class="transfer-list"></div>
+      <div class="photo-grid" id="photo-grid" style="display:none;"></div>
     </section>
 
     <!-- TAB 4: 打包清單 & 預算 -->
@@ -1154,6 +1208,94 @@
       `;
     }
 
+    const TRANSFERS_DATA = [
+      {
+        badge: "去程 D1｜約 65 分・1,260円",
+        badgeClass: "tag-indigo",
+        title: "🛫 關西機場 T1 ➔ 大阪民宿 (Nagi)",
+        steps: [
+          "T1 2F 走連通空橋進車站，走<b>橘色南海電鐵閘門</b>至 <b>1/2 號月台</b>，搭【南海機場急行】往難波（44分，970円）。",
+          "於「南海難波站 2F 中央改札口大鐘前」全員會合（置物櫃取行李）。",
+          "走地下通道至<b>阪神大阪難波站 3 號月台</b>，搭【阪神難波線】往尼崎/神戶方向（9分，290円）至「千鳥橋站」，出站步行 4 分即達 Nagi。"
+        ],
+        photos: ["images/kix_fare_gates.jpg", "images/platform_kix_nankai.jpg", "images/platform_namba_nankai.jpg", "images/platform_namba_hanshin.jpg", "images/platform_chidoribashi.jpg"]
+      },
+      {
+        badge: "跨城 D4｜約 75–90 分・約 1,000円",
+        badgeClass: "tag-matcha",
+        title: "🚅 大阪民宿 (Nagi) ➔ 京都民宿 (蘭花邸)",
+        steps: [
+          "千鳥橋站搭【阪神難波線】→ <b>西九條站</b>（2分，160円）。",
+          "出阪神閘門轉【JR 西九條站 1–3 號月台】搭【JR 大阪環狀線】→ <b>JR 大阪站</b>（6分，160円）。",
+          "JR 大阪站 <b>7・8 號月台</b> 轉【JR 京都線・新快速】→ <b>JR 京都站</b>（29分，580円）。",
+          "JR 京都站 <b>8・9 號月台</b> 轉【JR 奈良線・普通】→ <b>JR 稻荷站</b>（5分，150円），出站步行 4 分到蘭花邸。"
+        ],
+        photos: ["images/platform_nishikujo_hanshin.jpg", "images/platform_nishikujo_jr.jpg", "images/platform_osaka.jpg", "images/platform_kyoto_nara.jpg", "images/platform_jr_inari.jpg"]
+      },
+      {
+        badge: "京阪市區 D4–D6｜8–25 分",
+        badgeClass: "tag-amber",
+        title: "⛩️ 京都蘭花邸 ↔ 祇園・清水寺・嵐山・宇治",
+        steps: [
+          "<b>往祇園・清水寺・河原町</b>：走至「京阪伏見稻荷站」搭【京阪本線】準急/普通（8分，220円）直達「祇園四條站」。",
+          "<b>往宇治</b>：走至「JR 稻荷站」搭【JR 奈良線】直達「JR 宇治站」（17分，240円）。",
+          "<b>往嵐山</b>：JR 稻荷站搭至京都站（5分）→ 轉【JR 嵯峨野線】至「嵯峨嵐山站」（共約 25分，240円）。"
+        ],
+        photos: ["images/platform_fushimi_inari.jpg", "images/train_keihan.jpg", "images/train_jr221.jpg"]
+      },
+      {
+        badge: "回程 D8｜約 90 分・約 2,350円",
+        badgeClass: "tag-vermilion",
+        title: "🛫 京都民宿 (蘭花邸) ➔ 關西機場 T1",
+        steps: [
+          "JR 稻荷站搭【JR 奈良線】2 站 → <b>JR 京都站</b>（5分，150円）。",
+          "搭大電梯上樓穿過南北自由通路，依 LED 看板前往 <b>HARUKA 月台（多為 30 號）</b>。",
+          "搭【關空特急 HARUKA】直達關空 T1（75–80分，海外優惠指定席約 2,200円）。若 JR 停駛，改至八條口搭「關空利木津巴士」（2,600円）。"
+        ],
+        photos: ["images/platform_kyoto_haruka.jpg", "images/train_haruka.jpg", "images/platform_kix.jpg"]
+      }
+    ];
+
+    function renderTransfers() {
+      const wrap = document.getElementById('transfer-guide-wrap');
+      wrap.innerHTML = TRANSFERS_DATA.map(t => {
+        const stepsHtml = t.steps.map((s, idx) => `
+          <div class="transfer-step">
+            <span class="step-dot">${idx + 1}</span>
+            <div>${s}</div>
+          </div>
+        `).join('');
+        const chipsHtml = t.photos.map(imgPath => {
+          const p = PHOTOS_DATA.find(x => x.img === imgPath);
+          if (!p) return '';
+          return `<button class="photo-chip" onclick="openLightbox('${p.img}', '${p.title.replace(/'/g, "\\'")}', '${p.sub.replace(/'/g, "\\'")}')">📷 ${p.title}</button>`;
+        }).join('');
+        return `
+          <div class="card" style="margin-bottom:0;">
+            <span class="tag ${t.badgeClass}" style="margin-bottom:8px;">${t.badge}</span>
+            <div style="font-size:0.98rem; font-weight:700; color:var(--indigo); margin-bottom:6px;">${t.title}</div>
+            ${stepsHtml}
+            <div class="photo-chip-row">${chipsHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterTransit(mode, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const transferWrap = document.getElementById('transfer-guide-wrap');
+      const photoGrid = document.getElementById('photo-grid');
+      if (mode === 'transfers') {
+        transferWrap.style.display = 'flex';
+        photoGrid.style.display = 'none';
+      } else {
+        transferWrap.style.display = 'none';
+        photoGrid.style.display = 'grid';
+        renderPhotos(mode);
+      }
+    }
+
     function renderPhotos(filter = 'all') {
       const grid = document.getElementById('photo-grid');
       const filtered = filter === 'all' ? PHOTOS_DATA : PHOTOS_DATA.filter(p => p.type === filter);
@@ -1166,12 +1308,6 @@
           </div>
         </div>
       `).join('');
-    }
-
-    function filterPhotos(type, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderPhotos(type);
     }
 
     function openLightbox(img, title, desc) {
@@ -1243,6 +1379,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       renderDayStrip();
       renderDayContent();
+      renderTransfers();
       renderPhotos('all');
       renderChecklist();
     });
