@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="關西 2027">
+  <meta name="theme-color" content="#FAF9F6">
+  <title>KANSAI 2027｜關西 8 天 7 夜隨身作戰手冊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-alt: #F3F0EA;
+      --indigo: #1E3A5F;
+      --indigo-soft: #EEF2F7;
+      --matcha: #2D5A4C;
+      --matcha-soft: #EBF3F0;
+      --vermilion: #C84B31;
+      --vermilion-soft: #FDF1EE;
+      --amber: #A16207;
+      --amber-soft: #FEF9C3;
+      --text: #2C2C2C;
+      --text-muted: #6E6A63;
+      --border: #E8E4DC;
+      --shadow: 0 2px 12px rgba(30, 58, 95, 0.05);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .serif { font-family: 'Noto Serif TC', serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* App Shell */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--matcha);
+      font-weight: 700;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--indigo);
+      letter-spacing: 0.02em;
+    }
+
+    .btn-guide-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--indigo);
+      color: #fff;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn-guide-pill:hover { opacity: 0.9; }
+
+    .main-container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 18px 16px 24px;
+    }
+
+    /* Views */
+    .view-section { display: none; animation: fadeIn 0.22s ease-out; }
+    .view-section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Editorial Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .card-heading {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--indigo);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Hero Editorial Card */
+    .hero-editorial {
+      background: linear-gradient(155deg, #1E3A5F 0%, #24456E 100%);
+      color: #FAF9F6;
+      border: none;
+      padding: 24px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-editorial::after {
+      content: "京都・大阪";
+      position: absolute;
+      right: 14px;
+      bottom: 10px;
+      font-family: 'Noto Serif TC', serif;
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: rgba(255,255,255,0.06);
+      writing-mode: vertical-rl;
+      pointer-events: none;
+    }
+    .hero-editorial .date-chip {
+      display: inline-block;
+      font-size: 0.75rem;
+      background: rgba(255,255,255,0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+    .hero-editorial h2 {
+      font-size: 1.45rem;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+    .hero-editorial p {
+      font-size: 0.85rem;
+      opacity: 0.86;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.16);
+    }
+    .hero-stat-val { font-size: 1rem; font-weight: 700; display: block; }
+    .hero-stat-lbl { font-size: 0.7rem; opacity: 0.75; }
+
+    /* Pills & Badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .tag-indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .tag-matcha { background: var(--matcha-soft); color: var(--matcha); }
+    .tag-vermilion { background: var(--vermilion-soft); color: var(--vermilion); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); }
+
+    /* Key-Value Rows */
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-key { color: var(--text-muted); font-size: 0.82rem; flex-shrink: 0; }
+    .info-val { font-weight: 600; text-align: right; color: var(--text); }
+
+    .btn-copy {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--indigo);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-copy:active { transform: scale(0.97); }
+
+    /* Day Selector Strip */
+    .day-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .day-strip::-webkit-scrollbar { display: none; }
+
+    .day-pill {
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s;
+      min-width: 72px;
+    }
+    .day-pill .d-num { display: block; font-size: 0.82rem; font-weight: 800; color: var(--indigo); }
+    .day-pill .d-date { display: block; font-size: 0.68rem; color: var(--text-muted); }
+    .day-pill.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      box-shadow: 0 4px 10px rgba(30, 58, 95, 0.22);
+    }
+    .day-pill.active .d-num, .day-pill.active .d-date { color: #fff; }
+
+    /* Day Header Card */
+    .day-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--matcha);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .day-banner h3 { font-size: 1.12rem; color: var(--indigo); margin-bottom: 6px; line-height: 1.4; }
+    .day-route-chain { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px; }
+    .btn-map-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--matcha);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+
+    /* Accordion Timeline Items */
+    .timeline-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .timeline-item.open { border-color: #C7D2DE; }
+    .timeline-head {
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .t-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .t-main { flex: 1; min-width: 0; }
+    .t-title { font-size: 0.94rem; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .t-meta { font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .t-chevron { font-size: 0.75rem; color: var(--text-muted); transition: transform 0.2s; margin-top: 6px; }
+    .timeline-item.open .t-chevron { transform: rotate(180deg); }
+
+    .timeline-body {
+      display: none;
+      padding: 0 16px 14px 16px;
+      border-top: 1px dashed var(--border);
+      margin-top: 2px;
+      padding-top: 12px;
+      font-size: 0.85rem;
+      color: #444;
+    }
+    .timeline-item.open .timeline-body { display: block; }
+    .t-alert {
+      background: var(--vermilion-soft);
+      color: var(--vermilion);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+    .btn-map-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      padding: 5px 11px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    /* Transit Photo Grid (2 Columns Mobile) */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--matcha);
+      border-color: var(--matcha);
+      color: #fff;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .photo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: var(--surface-alt);
+    }
+    .photo-caption {
+      padding: 9px 10px;
+    }
+    .photo-title { font-size: 0.8rem; font-weight: 700; color: var(--indigo); line-height: 1.35; }
+    .photo-sub { font-size: 0.7rem; color: var(--text-muted); margin-top: 3px; line-height: 1.35; }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(18, 22, 28, 0.92);
+      backdrop-filter: blur(6px);
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 70vh;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+    .lightbox-info {
+      color: #fff;
+      text-align: center;
+      margin-top: 14px;
+      max-width: 520px;
+    }
+    .lightbox-info h4 { font-size: 1rem; margin-bottom: 4px; }
+    .lightbox-info p { font-size: 0.82rem; opacity: 0.82; }
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    /* Checklist */
+    .progress-wrap {
+      background: var(--surface-alt);
+      border-radius: 999px;
+      height: 8px;
+      overflow: hidden;
+      margin: 8px 0 12px;
+    }
+    .progress-bar {
+      height: 100%;
+      background: var(--matcha);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--matcha);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .check-item.checked span { text-decoration: line-through; color: var(--text-muted); }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .bottom-nav-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      padding: 10px 4px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    .nav-btn .nav-ico { font-size: 1.2rem; line-height: 1; }
+    .nav-btn.active { color: var(--indigo); }
+    .nav-btn.active .nav-ico { transform: translateY(-1px); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--indigo);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 300;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Guide Steps */
+    .guide-step {
+      display: flex;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .guide-step:last-child { border-bottom: none; }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--indigo);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Minimal Editorial Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-eyebrow">2027.01.11 — 01.18｜7人隨身手冊</span>
+        <span class="brand-title serif">關西八日行旅</span>
+      </div>
+      <button class="btn-guide-pill" onclick="switchTab('guide')">
+        <span>📖</span> 使用說明
+      </button>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- TAB 1: 總覽 -->
+    <section id="tab-overview" class="view-section active">
+      <div class="card hero-editorial">
+        <span class="date-chip">大阪 3 晚 ＋ 京都 4 晚</span>
+        <h2 class="serif">2027 關西 8 天 7 夜<br>實戰作戰手冊</h2>
+        <p>不買昂貴 Pass，全員使用手機 Apple Pay ICOCA / Suica 隨刷隨搭。</p>
+        <div class="hero-stats">
+          <div>
+            <span class="hero-stat-val">7 位成人</span>
+            <span class="hero-stat-lbl">分梯會合・同日返台</span>
+          </div>
+          <div>
+            <span class="hero-stat-val">2°C ~ 8°C</span>
+            <span class="hero-stat-lbl">洋蔥式保暖穿搭</span>
+          </div>
+          <div>
+            <span class="hero-stat-val">~4.0–4.3萬</span>
+            <span class="hero-stat-lbl">基本旅費 (台幣)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 住宿與一鍵複製地址 (計程車/走失救急) -->
+      <div class="card">
+        <span class="section-label">Accommodation &amp; Taxi Card</span>
+        <div class="card-heading">
+          <span>🏡 兩大包棟民宿（點擊複製日文地址）</span>
+        </div>
+        <div class="info-row">
+          <div>
+            <div class="tag tag-indigo">D1–D3 大阪</div>
+            <div style="font-weight:700; margin-top:4px;">JAPAVISTA Nagi (千鳥橋站 4 分)</div>
+            <div style="font-size:0.78rem; color:var(--text-muted);" class="mono">大阪府大阪市此花区梅香3丁目12-2</div>
+            <button class="btn-copy" onclick="copyText('大阪府大阪市此花区梅香3丁目12-2')">📋 複製大阪地址</button>
+          </div>
+        </div>
+        <div class="info-row">
+          <div>
+            <div class="tag tag-matcha">D4–D7 京都</div>
+            <div style="font-weight:700; margin-top:4px;">京蘭【蘭花邸】(檜木風呂 / 稻荷站 4 分)</div>
+            <div style="font-size:0.78rem; color:var(--text-muted);" class="mono">京都府京都市伏見区深草下横縄町23-18</div>
+            <button class="btn-copy" onclick="copyText('京都府京都市伏見区深草下横縄町23-18')">📋 複製京都地址</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 航班資訊 -->
+      <div class="card">
+        <span class="section-label">Flights &amp; Meeting Point</span>
+        <div class="card-heading"><span>✈️ 航班時刻與會合規則</span></div>
+        <div class="info-row">
+          <span class="info-key">廉航組 (5人)</span>
+          <span class="info-val">去 1/11 虎航 IT210 (06:40→10:20)<br>回 1/18 捷星 GK55 (14:55→17:20)</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">星宇組 (2人)</span>
+          <span class="info-val">去 1/11 星宇 JX822 (09:20→12:50)<br>回 1/18 星宇 JX823 (14:00→16:20)</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">D1 會合點</span>
+          <span class="info-val" style="color:var(--vermilion);">15:10 南海難波站 2F 中央改札口大鐘前<br><small style="color:var(--text-muted); font-weight:400;">容錯至 15:40，逾時則先回千鳥橋開門</small></span>
+        </div>
+      </div>
+
+      <!-- 緊急聯絡 -->
+      <div class="card">
+        <span class="section-label">Emergency &amp; Lost SOP</span>
+        <div class="card-heading"><span>🚨 緊急聯絡與走失守則</span></div>
+        <div class="info-row">
+          <span class="info-key">日本報警 / 救護</span>
+          <span class="info-val mono">110 / 119</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">JNTO 24H 中文熱線</span>
+          <span class="info-val mono">050-3816-2720</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">駐大阪辦事處急難</span>
+          <span class="info-val mono">+81-6-6227-8627</span>
+        </div>
+        <div style="margin-top:10px; font-size:0.8rem; color:var(--text-muted); background:var(--surface-alt); padding:10px 12px; border-radius:10px;">
+          <b>走失 3 原則</b>：① 原地或大目標等候 10 分鐘 → ② LINE 傳定位截圖 → ③ 逾 30 分鐘直接搭車/計程車出示上方複製的民宿地址返家。每人皮夾常備 <b>5,000–10,000 円</b>。
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 每日行程 (D1~D8 切換 + 手風琴展開) -->
+    <section id="tab-itinerary" class="view-section">
+      <div class="day-strip" id="day-strip"></div>
+      <div id="day-content"></div>
+    </section>
+
+    <!-- TAB 3: 車站與車輛圖鑑 (20 張圖片 + Lightbox) -->
+    <section id="tab-transit" class="view-section">
+      <div class="card" style="padding:14px 16px;">
+        <span class="section-label">Transit Visualizer</span>
+        <div style="font-size:0.95rem; font-weight:700; color:var(--indigo); margin-bottom:4px;">🚉 車站月台與列車圖鑑 (20張)</div>
+        <p style="font-size:0.78rem; color:var(--text-muted);">點擊任一張照片可全螢幕放大，現場搭車直接比對月台與車身塗裝。</p>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active" onclick="filterPhotos('all', this)">全部 (20)</button>
+        <button class="filter-btn" onclick="filterPhotos('platform', this)">車站月台 (13)</button>
+        <button class="filter-btn" onclick="filterPhotos('train', this)">列車外觀 (7)</button>
+      </div>
+      <div class="photo-grid" id="photo-grid"></div>
+    </section>
+
+    <!-- TAB 4: 打包清單 & 預算 -->
+    <section id="tab-checklist" class="view-section">
+      <div class="card">
+        <span class="section-label">Packing Checklist</span>
+        <div class="card-heading">
+          <span>🧳 行前打包檢查表</span>
+          <span id="pack-pct" class="tag tag-matcha">0%</span>
+        </div>
+        <p style="font-size:0.78rem; color:var(--text-muted);">打勾紀錄會自動儲存在你的手機瀏覽器，離線重開也不會消失。</p>
+        <div class="progress-wrap"><div class="progress-bar" id="pack-bar"></div></div>
+        <div id="checklist-items"></div>
+        <button class="btn-copy" style="margin-top:12px;" onclick="resetChecklist()">↺ 重置打勾清單</button>
+      </div>
+
+      <div class="card">
+        <span class="section-label">Budget &amp; Tax-Free Tips</span>
+        <div class="card-heading"><span>💰 預估基本旅費 (每人)</span></div>
+        <div class="info-row">
+          <span class="info-key">來回機票</span>
+          <span class="info-val">星宇 NT$14,500 ｜ 廉航 NT$11,500</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">7 晚包棟住宿</span>
+          <span class="info-val">NT$ 11,083 (已結清)</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">8 天交通車資</span>
+          <span class="info-val">約 NT$ 2,014 (9,590円)</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">三餐宵夜基金</span>
+          <span class="info-val">約 NT$ 8,400 (40,000円)</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">門票與體驗</span>
+          <span class="info-val">約 NT$ 6,750–7,200</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key" style="color:var(--indigo); font-weight:700;">基本合計估算</span>
+          <span class="info-val" style="color:var(--indigo);">星宇 ~4.3 萬 ｜ 廉航 ~4.0 萬</span>
+        </div>
+        <div style="margin-top:10px; font-size:0.78rem; color:var(--vermilion); background:var(--vermilion-soft); padding:10px 12px; border-radius:10px;">
+          <b>大學生退稅防雷</b>：① 退稅選「退信用卡」或「日幣現鈔」，<b>嚴禁選電匯回台灣帳戶</b>（手續費會扣光）② 綁定退稅後可先在網銀關閉「國外線上交易鎖」防盜刷。
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 網站使用說明 (符合課程要求) -->
+    <section id="tab-guide" class="view-section">
+      <div class="card">
+        <span class="section-label">How To Use This Web App</span>
+        <div class="card-heading"><span>📖 網站使用解說</span></div>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">
+          本網站專為手機單手操作設計，將 8 天 7 夜的複雜自由行資訊精簡成 4 個日常分頁，出國時打開網頁就能直接當作隨身導航 App 使用：
+        </p>
+
+        <div class="guide-step">
+          <div class="step-num">1</div>
+          <div>
+            <strong style="font-size:0.9rem; color:var(--indigo);">一指切換每日行程（行程分頁）</strong>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">
+              點擊上方 <b>D1 ~ D8</b> 膠囊按鈕，畫面只會顯示當天行程。每個時間點可點擊展開查看詳細轉乘月台與備註，並附有 <b>Google Maps 一鍵導航</b>。
+            </p>
+          </div>
+        </div>
+
+        <div class="guide-step">
+          <div class="step-num">2</div>
+          <div>
+            <strong style="font-size:0.9rem; color:var(--indigo);">現場月台防呆比對（車站分頁）</strong>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">
+              收錄 20 張關西機場、難波、西九條、大阪、京都與伏見稻荷的實景照片。搭車前點一下照片即可全螢幕放大比對，不怕搭錯車。
+            </p>
+          </div>
+        </div>
+
+        <div class="guide-step">
+          <div class="step-num">3</div>
+          <div>
+            <strong style="font-size:0.9rem; color:var(--indigo);">自動記憶行李清單（清單分頁）</strong>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">
+              出發前直接在網頁上點擊打勾，系統透過瀏覽器 <code>LocalStorage</code> 自動記憶進度，重新整理或關閉網頁也不會不見。
+            </p>
+          </div>
+        </div>
+
+        <div class="guide-step">
+          <div class="step-num">4</div>
+          <div>
+            <strong style="font-size:0.9rem; color:var(--indigo);">一鍵複製民宿地址（總覽分頁）</strong>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">
+              若需搭計程車或走失時，在「總覽」分頁點擊「📋 複製地址」即可貼給司機或傳到 LINE 群組。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="background:var(--indigo-soft); border-color:#C7D2DE;">
+        <div style="font-weight:700; font-size:0.9rem; color:var(--indigo); margin-bottom:6px;">📱 秘技：加到手機桌面當 App 用</div>
+        <p style="font-size:0.8rem; color:var(--text);">
+          • <b>iPhone Safari</b>：點下方「分享」圖示 → 選擇「加入主畫面」<br>
+          • <b>Android Chrome</b>：點右上角「⋮」→ 選擇「加到主畫面」
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Mobile App Navigation -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-tab="overview" onclick="switchTab('overview')">
+        <span class="nav-ico">🏯</span><span>總覽</span>
+      </button>
+      <button class="nav-btn" data-tab="itinerary" onclick="switchTab('itinerary')">
+        <span class="nav-ico">🗓️</span><span>行程</span>
+      </button>
+      <button class="nav-btn" data-tab="transit" onclick="switchTab('transit')">
+        <span class="nav-ico">🚉</span><span>車站</span>
+      </button>
+      <button class="nav-btn" data-tab="checklist" onclick="switchTab('checklist')">
+        <span class="nav-ico">🧳</span><span>清單</span>
+      </button>
+      <button class="nav-btn" data-tab="guide" onclick="switchTab('guide')">
+        <span class="nav-ico">📖</span><span>說明</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Photo Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event, true)">&times;</button>
+    <img id="lb-img" src="" alt="">
+    <div class="lightbox-info">
+      <h4 id="lb-title"></h4>
+      <p id="lb-desc"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已複製到剪貼簿</div>
+
+  <script>
+    // ==========================================
+    // 1. 每日行程資料庫 (方便你在電腦上隨時編輯微調)
+    // ==========================================
+    const DAYS_DATA = [
+      {
+        day: "D1", date: "1/11 週一",
+        title: "抵達關西・難波大集合・梅田晚餐",
+        route: "關西機場 T1 → 南海難波 → 千鳥橋 Nagi → 梅田",
+        fullMap: "https://www.google.com/maps/dir/Kansai+International+Airport,+Osaka/Namba+Station,+Osaka/3+Chome-12-2+Baika,+Konohana+Ward,+Osaka,+554-0013/Yodobashi+Umeda,+Osaka/",
+        items: [
+          {
+            time: "10:20", title: "第一梯 (5人) 抵關西機場 T1", badge: "南海空港急行 970円",
+            detail: "出關後搭【南海電鐵・機場急行】44分直達難波。大行李暫存難波站置物櫃 (約800円/箱)，難波地下街午餐。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=Kansai+International+Airport&destination=Nankai+Namba+Station&travelmode=transit"
+          },
+          {
+            time: "12:50", title: "第二梯 (2人) 抵關西機場 T1", badge: "南海空港急行 970円",
+            detail: "星宇組抵關空後同樣搭南海電鐵機場急行直達難波與大家會合。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=Kansai+International+Airport&destination=Nankai+Namba+Station&travelmode=transit"
+          },
+          {
+            time: "15:10", title: "南海難波站 2F 中央改札口大鐘前會合", badge: "阪神難波線 290円",
+            detail: "領行李走地下通道至「阪神大阪難波站」，搭阪神難波線 9 分鐘直達「千鳥橋站」，步行 4 分到 Nagi 民宿。",
+            alert: "⚠️ 容錯規則：最晚等至 15:40；若仍未會合，第一梯先赴民宿開門，第二梯稍後自行搭阪神線前往。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=Namba+Station,+Osaka&destination=3+Chome-12-2+Baika,+Konohana+Ward,+Osaka,+554-0013&travelmode=transit"
+          },
+          {
+            time: "17:30", title: "前往梅田晚餐・友都八喜・HEP FIVE", badge: "阪神+JR 320円",
+            detail: "千鳥橋搭阪神至西九條(2分) → 轉 JR 環狀線至大阪/梅田(6分)。晚餐可選一蘭、利久牛舌，逛 Yodobashi 8F 模型區。21:30 返程順道逛站前 MaxValu 超市買宵夜。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=3+Chome-12-2+Baika,+Konohana+Ward,+Osaka,+554-0013&destination=Yodobashi+Umeda,+Osaka&travelmode=transit"
+          }
+        ]
+      },
+      {
+        day: "D2", date: "1/12 週二",
+        title: "大阪城・和牛燒肉・日本橋・Akiba Kart 卡丁車",
+        route: "千鳥橋 → 大阪城 → 心齋橋 → 日本橋 → 卡丁車 → 道頓堀",
+        fullMap: "https://www.google.com/maps/dir/3+Chome-12-2+Baika,+Konohana+Ward,+Osaka,+554-0013/Osaka+Castle,+Osaka/Shinsaibashi,+Osaka/Joshin+Super+Kids+Land,+Osaka/5-5-2+Nipponbashi,+Naniwa+Ward,+Osaka/Dotonbori,+Osaka/",
+        items: [
+          {
+            time: "09:00", title: "大阪城天守閣（平次巡禮）", badge: "阪神+地鐵 460円",
+            detail: "千鳥橋搭阪神至九條 → 轉地鐵中央線至「谷町四丁目」。拍天守閣與對街大阪府警察本部。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=3+Chome-12-2+Baika,+Konohana+Ward,+Osaka,+554-0013&destination=Osaka+Castle&travelmode=transit"
+          },
+          {
+            time: "11:45", title: "心齋橋黑毛和牛燒肉午間定食", badge: "地鐵 240円",
+            detail: "搭地鐵至心齋橋站大口吃和牛，飯後步行 15 分南下進入日本橋動漫街。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=Osaka+Castle&destination=Shinsaibashisuji,+Osaka&travelmode=transit"
+          },
+          {
+            time: "13:15", title: "日本橋動漫街 (Den Den Town) 尋寶", badge: "步行",
+            detail: "Joshin Super Kids Land 鋼彈旗艦店、駿河屋、Volks 尋寶。14:25 截止購物集合，戰利品可提至 3 分鐘外的卡丁車店暫放。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=Shinsaibashisuji,+Osaka&destination=Joshin+Super+Kids+Land+Main+Store,+Osaka&travelmode=walking"
+          },
+          {
+            time: "14:35", title: "Akiba Kart 街頭卡丁車 (15:00 場次)", badge: "已付清 1小時",
+            detail: "15:00～16:00 巡航通天閣、難波、道頓堀、御堂筋！7人依日本 1:6 法規配 2 位教練拆成 4+3 領騎拍照。",
+            alert: "⚠️ 必帶三寶：台灣汽車駕照正本 ＋ 日文譯本 ＋ 護照正本，缺一不可上路！",
+            map: "https://www.google.com/maps/dir/?api=1&origin=Joshin+Super+Kids+Land+Main+Store,+Osaka&destination=5-5-2+Nipponbashi,+Naniwa+Ward,+Osaka&travelmode=walking"
+          },
+          {
+            time: "16:20", title: "道頓堀固力果跑跑人・唐吉訶德・返家", badge: "阪神直達 290円",
+            detail: "吃元祖串炸、大阪燒、章魚燒並採買免稅藥妝。21:00 從大阪難波站搭阪神難波線直達回千鳥橋。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=5-5-2+Nipponbashi,+Naniwa+Ward,+Osaka&destination=Dotonbori+Glico+Sign,+Osaka&travelmode=transit"
+          }
+        ]
+      },
+      {
+        day: "D3", date: "1/13 週三",
+        title: "USJ 瑪利歐全日狂歡（vs Solo 小旅行）",
+        route: "千鳥橋 → 西九條 → 環球城站 (USJ) → 千鳥橋",
+        fullMap: "https://www.google.com/maps/dir/3+Chome-12-2+Baika,+Konohana+Ward,+Osaka,+554-0013/Universal+Studios+Japan,+Osaka/",
+        items: [
+          {
+            time: "07:30", title: "出發前往日本環球影城 (USJ)", badge: "阪神+JR 340円",
+            detail: "週三為黃金平日！千鳥橋搭阪神至西九條(2分) → 轉 JR 櫻島線至環球城站(8分)。提早 60–90 分抵達門口排隊。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=3+Chome-12-2+Baika,+Konohana+Ward,+Osaka,+554-0013&destination=Universal+Studios+Japan,+Osaka&travelmode=transit"
+          },
+          {
+            time: "全日", title: "超級任天堂世界・哈利波特・飛天翼龍", badge: "依門票/快通",
+            detail: "主攻瑪利歐賽車、咚奇剛礦車、哈利波特禁忌之旅。20:30 閉園搭 JR 轉阪神回千鳥橋，站前 MaxValu 採買宵夜。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=Universal+Studios+Japan,+Osaka&destination=3+Chome-12-2+Baika,+Konohana+Ward,+Osaka,+554-0013&travelmode=transit"
+          },
+          {
+            time: "Solo", title: "一人旅雙軌備案：余吳湖追雪 / 加太漁村", badge: "依氣象二選一",
+            detail: "① 滋賀有雪：JR 新快速赴「余吳湖」看雪山鏡湖＋長濱黑壁廣場。② 無雪海邊：阪堺電車住吉大社＋南海加太線鯛魚列車看夕陽。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=3+Chome-12-2+Baika,+Konohana+Ward,+Osaka,+554-0013&destination=Lake+Yogo,+Nagahama,+Shiga&travelmode=transit"
+          }
+        ]
+      },
+      {
+        day: "D4", date: "1/14 週四",
+        title: "移防京都・蘭花邸寄行李・宇治抹茶半日遊",
+        route: "千鳥橋 → 大阪站 → 京都站 → 蘭花邸 → 宇治平等院/中村藤吉",
+        fullMap: "https://www.google.com/maps/dir/3+Chome-12-2+Baika,+Konohana+Ward,+Osaka,+554-0013/Osaka+Station,+Osaka/Kyoto+Station,+Kyoto/23-18+Fukakusa+Shimoyokonawacho,+Fushimi+Ward,+Kyoto,+612-0045/Uji+Station,+Uji,+Kyoto/",
+        items: [
+          {
+            time: "09:30", title: "退房跨城移防京都・蘭花邸寄行李", badge: "阪神+JR 1,000円",
+            detail: "千鳥橋 → 西九條 → 大阪站轉【JR 新快速】→ 京都站轉【JR 奈良線】至稻荷站，步行 4 分到蘭花邸 (11:00–16:00 門廳寄放行李)。",
+            alert: "⚠️ 7人拖大行李移動預估 75–90 分，務必行前向屋主確認 11:00 門廳寄放密碼！",
+            map: "https://www.google.com/maps/dir/?api=1&origin=3+Chome-12-2+Baika,+Konohana+Ward,+Osaka,+554-0013&destination=23-18+Fukakusa+Shimoyokonawacho,+Fushimi+Ward,+Kyoto,+612-0045&travelmode=transit"
+          },
+          {
+            time: "11:20", title: "宇治慢活半日：中村藤吉 ＆ 平等院鳳凰堂", badge: "JR奈良線 240円",
+            detail: "JR 稻荷站直達宇治站(17分)。先抽中村藤吉號碼牌，逛平等院(10円硬幣國寶)、品嚐抹茶蕎麥麵與聖代，漫步宇治川。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=Inari+Station&destination=Uji+Station+(JR)&travelmode=transit"
+          },
+          {
+            time: "17:00", title: "蘭花邸 Check-in・開箱半露天檜木風呂", badge: "JR返程 240円",
+            detail: "16:30 搭 JR 回稻荷站入住蘭花邸，泡熱呼呼檜木風呂！18:30 晚餐推薦百年酒造【鳥せい本店】炭火燒鳥。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=Uji+Station+(JR)&destination=23-18+Fukakusa+Shimoyokonawacho,+Fushimi+Ward,+Kyoto,+612-0045&travelmode=transit"
+          }
+        ]
+      },
+      {
+        day: "D5", date: "1/15 週五",
+        title: "【和服變裝日】千本鳥居・花見小路・清水寺・先斗町",
+        route: "伏見稻荷 → 祇園四條 → 岡本和服 → 清水寺 → 先斗町",
+        fullMap: "https://www.google.com/maps/dir/23-18+Fukakusa+Shimoyokonawacho,+Fushimi+Ward,+Kyoto,+612-0045/Gion-Shijo+Station,+Kyoto/Okamoto+Kimono+Yasaka+Shrine,+Kyoto/Hanamikoji+Street,+Kyoto/Kiyomizu-dera,+Kyoto/Pontocho,+Kyoto/",
+        items: [
+          {
+            time: "07:45", title: "晨間獨享：伏見稻荷千本鳥居 (零路人)", badge: "步行 2 分",
+            detail: "趁觀光客還沒來，從民宿走 2 分鐘秒進神社拍無人鳥居大片！08:45 再搭京阪本線前往祇園四條(220円)。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=23-18+Fukakusa+Shimoyokonawacho,+Fushimi+Ward,+Kyoto,+612-0045&destination=Fushimi+Inari+Taisha,+Kyoto&travelmode=walking"
+          },
+          {
+            time: "09:00", title: "岡本和服 (八坂神社店) 報到換裝", badge: "現場結帳",
+            detail: "全員穿自備好走深色球鞋/短靴（勿穿易滑靴），可請著裝師將下擺綁高 3–5cm 打造大正浪漫風。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=23-18+Fukakusa+Shimoyokonawacho,+Fushimi+Ward,+Kyoto,+612-0045&destination=Okamoto+Kimono+Rental+Yasaka+Shrine,+Kyoto&travelmode=transit"
+          },
+          {
+            time: "10:15", title: "花見小路 → 二年坂/三年坂 → 清水寺", badge: "步行 1.8km",
+            detail: "拍黑瓦町家、登清水舞台遠眺京都、吃生八橋與抹茶糰子。15:30 順坡下行，最晚 16:00 歸還和服換回輕便私服。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=Okamoto+Kimono+Rental+Yasaka+Shrine,+Kyoto&destination=Kiyomizu-dera,+Kyoto&travelmode=walking"
+          },
+          {
+            time: "17:00", title: "先斗町鴨川晚餐・京の焼肉処 弘", badge: "京阪返程 220円",
+            detail: "跨過四條大橋大口吃頂級黑毛和牛慶祝！20:30 從祇園四條搭京阪電車回伏見稻荷泡湯。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=Okamoto+Kimono+Rental+Yasaka+Shrine,+Kyoto&destination=Pontocho+Alley,+Kyoto&travelmode=walking"
+          }
+        ]
+      },
+      {
+        day: "D6", date: "1/16 週六",
+        title: "【保暖私服日】嵐山竹林・天龍寺・金閣寺・河原町",
+        route: "JR 稻荷 → 嵯峨嵐山 → 嵐電 → 金閣寺 → 四條河原町",
+        fullMap: "https://www.google.com/maps/dir/23-18+Fukakusa+Shimoyokonawacho,+Fushimi+Ward,+Kyoto,+612-0045/Saga-Arashiyama+Station,+Kyoto/Arashiyama+Bamboo+Grove,+Kyoto/Tenryu-ji,+Kyoto/%25+ARABICA+Kyoto+Arashiyama,+Kyoto/Kinkaku-ji,+Kyoto/Shijo+Kawaramachi,+Kyoto/",
+        items: [
+          {
+            time: "08:30", title: "嵐山竹林小徑・天龍寺・% ARABICA", badge: "JR 240円",
+            detail: "JR 稻荷站至京都站轉【JR 嵯峨野線】至嵯峨嵐山站(25分)。河谷寒風刺骨務必穿大衣！在渡月橋畔喝熱拿鐵暖手。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=23-18+Fukakusa+Shimoyokonawacho,+Fushimi+Ward,+Kyoto,+612-0045&destination=Saga-Arashiyama+Station&travelmode=transit"
+          },
+          {
+            time: "12:30", title: "搭嵐電轉公車前往【金閣寺】", badge: "嵐電250+公車230",
+            detail: "嵐電至北野白梅町 → 公車 204/205 至金閣寺道。看冬日陽光灑落鏡湖池舍利殿（視體力與時間彈性取捨）。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=Arashiyama+Station+(Keifuku)&destination=Kinkaku-ji,+Kyoto&travelmode=transit"
+          },
+          {
+            time: "15:00", title: "四條河原町 ＆ 錦市場逛街採買", badge: "公車230/計程車",
+            detail: "逛 Bic Camera、BAL、新京極通。20:30 從祇園四條搭京阪回伏見稻荷 (220円)。",
+            alert: "⚠️ 週末公車常客滿塞車，7人不想久站可分搭 2 台計程車直達河原町（每人攤約 700円超划算）！",
+            map: "https://www.google.com/maps/dir/?api=1&origin=Kinkaku-ji,+Kyoto&destination=Shijo+Kawaramachi,+Kyoto&travelmode=transit"
+          }
+        ]
+      },
+      {
+        day: "D7", date: "1/17 週日",
+        title: "海之京都：天橋立 ＆ 伊根舟屋・和牛壽喜燒 Party",
+        route: "京都站八條口專車 → 天橋立飛龍觀 → 伊根遊船 → LIFE超市 → 蘭花邸",
+        fullMap: "https://www.google.com/maps/dir/23-18+Fukakusa+Shimoyokonawacho,+Fushimi+Ward,+Kyoto,+612-0045/Kyoto+Station,+Kyoto/Amanohashidate+View+Land,+Miyazu,+Kyoto/Ine+no+Funaya,+Ine,+Yoza+District,+Kyoto/",
+        items: [
+          {
+            time: "08:05", title: "京都站八條口集合・海之京都專車出發", badge: "JR 150円 / Klook已付",
+            detail: "JR 稻荷站至京都站(5分)。08:25 於八條口向導遊出示 Klook QR Code 上車，08:45 專車直奔日本海。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=23-18+Fukakusa+Shimoyokonawacho,+Fushimi+Ward,+Kyoto,+612-0045&destination=Kyoto+Station+Hachijo+Exit&travelmode=transit"
+          },
+          {
+            time: "10:30", title: "日本三景：天橋立飛龍觀 ＆ 智恩寺", badge: "停留 2.5 小時",
+            detail: "搭纜車或吊椅登 View Land 體驗「胯下望」青龍沙洲！參拜智恩寺抽摺扇籤、吃海鮮丼與智惠之餅。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=Amanohashidate+View+Land&destination=Chion-ji,+Miyazu,+Kyoto&travelmode=walking"
+          },
+          {
+            time: "13:30", title: "伊根灣遊覽船餵海鷗・水上舟屋散步", badge: "停留 1.5 小時",
+            detail: "搭 25 分鐘遊船近看 230 棟傳統海上舟屋，買蝦味先(100円)餵海鷗！15:00 搭專車回京都站。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=Ine+Bay+Sightseeing+Boat&destination=Ine+no+Funaya,+Ine,+Yoza+District,+Kyoto&travelmode=walking"
+          },
+          {
+            time: "18:15", title: "LIFE 超市掃貨 ＆ 蘭花邸和牛壽喜燒慶功", badge: "JR 150円",
+            detail: "京都站搭 JR 回稻荷，去 LIFE 伏見深草店掃貨黑毛和牛、黑豚、草莓、清酒，回中島廚房圍爐乾杯兼整理行李！",
+            map: "https://www.google.com/maps/dir/?api=1&origin=Kyoto+Station&destination=%E3%83%A9%E3%82%A4%E3%83%95+%E4%BC%8F%E8%A6%8B%E6%B7%B1%E8%8D%89%E5%BA%97&travelmode=transit"
+          }
+        ]
+      },
+      {
+        day: "D8", date: "1/18 週一",
+        title: "退房撤退・HARUKA 直達關西機場・返台",
+        route: "JR 稻荷 → 京都站 HARUKA → 關西機場 T1 → 桃園機場",
+        fullMap: "https://www.google.com/maps/dir/23-18+Fukakusa+Shimoyokonawacho,+Fushimi+Ward,+Kyoto,+612-0045/Kyoto+Station,+Kyoto/Kansai+International+Airport,+Osaka/",
+        items: [
+          {
+            time: "08:50", title: "蘭花邸退房・前往 JR 京都站", badge: "JR 奈良線 150円",
+            detail: "09:05 步行至 JR 稻荷站搭 2 站到京都站。預留 30–40 分鐘搭大電梯穿過自由通路，依 LED 看板找 HARUKA 月台（多為 30 號）。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=23-18+Fukakusa+Shimoyokonawacho,+Fushimi+Ward,+Kyoto,+612-0045&destination=Kyoto+Station,+Kyoto&travelmode=transit"
+          },
+          {
+            time: "10:00", title: "搭乘 JR 關空特急 HARUKA 直達機場", badge: "優惠票 ~2,200円",
+            detail: "車程約 75–80 分直達 T1。若鐵路故障備案：八條口利木津巴士 (2,600円，約 85–90 分直達)。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=Kyoto+Station,+Kyoto&destination=Kansai+International+Airport&travelmode=transit"
+          },
+          {
+            time: "11:30", title: "抵關空 T1 ➔ 新制退稅 4 步驟 SOP", badge: "星宇14:00/廉航14:55",
+            detail: "① 推大行李先去 4F「免稅自助機台 (KIOSK)」掃實體護照（3秒完成免連WiFi）→ ② 綠燈直接去託運，紅燈海關人工過檢 → ③ 託運出境買伴手禮返台！",
+            alert: "🚨 鐵律：嚴禁未經 KIOSK 查驗就直接去航空公司排隊託運行李！",
+            map: "https://www.google.com/maps/dir/?api=1&origin=Kansai+International+Airport&destination=Kansai+International+Airport&travelmode=walking"
+          }
+        ]
+      }
+    ];
+
+    // ==========================================
+    // 2. 20 張車站與列車圖鑑資料庫
+    // ==========================================
+    const PHOTOS_DATA = [
+      { type: "platform", img: "images/kix_fare_gates.jpg", title: "關西機場站改札口大廳", sub: "左邊藍色 JR 閘門 / 右邊橘色南海電鐵閘門，手機感應直接進站" },
+      { type: "platform", img: "images/platform_kix_nankai.jpg", title: "關空・南海 1/2 號月台", sub: "Day 1 搭南海【機場急行】往難波，認明橘色南海標誌" },
+      { type: "platform", img: "images/platform_kix.jpg", title: "關空・JR 3/4 號月台", sub: "JR 藍色標誌與 4 號月台 HARUKA 停靠側" },
+      { type: "platform", img: "images/platform_namba_nankai.jpg", title: "南海難波站 3F 終端月台", sub: "下樓至 2F 中央改札口大鐘前全員集合" },
+      { type: "platform", img: "images/platform_namba_hanshin.jpg", title: "阪神大阪難波站 3 號月台", sub: "往尼崎/神戶方向，搭乘往千鳥橋" },
+      { type: "platform", img: "images/platform_chidoribashi.jpg", title: "阪神千鳥橋站月台", sub: "2面2線小站，看清看板再進站，出站 4 分到 Nagi" },
+      { type: "platform", img: "images/platform_nishikujo_hanshin.jpg", title: "阪神西九條站月台", sub: "往梅田/USJ 的重要轉乘樞紐" },
+      { type: "platform", img: "images/platform_nishikujo_jr.jpg", title: "JR 西九條站 1–3 號月台", sub: "轉乘 JR 櫻島線直達環球城 (USJ)" },
+      { type: "platform", img: "images/platform_osaka.jpg", title: "JR 大阪站 7・8 號月台", sub: "Day 4 搭 JR 新快速前往京都必經月台" },
+      { type: "platform", img: "images/platform_kyoto_nara.jpg", title: "JR 京都站 8・9 號月台", sub: "JR 奈良線專用，前往稻荷與宇治" },
+      { type: "platform", img: "images/platform_jr_inari.jpg", title: "JR 稻荷站外觀", sub: "蘭花邸步行 4 分即達，出站對面即千本鳥居" },
+      { type: "platform", img: "images/platform_fushimi_inari.jpg", title: "京阪伏見稻荷站月台", sub: "鳥居紅柱特色站體，往祇園四條・清水寺" },
+      { type: "platform", img: "images/platform_kyoto_haruka.jpg", title: "JR 京都站 30 號月台", sub: "Day 8 HARUKA 特急常用發車月台" },
+      { type: "train", img: "images/train_haruka.jpg", title: "JR 関空特急 HARUKA", sub: "藍白車身／Hello Kitty 彩繪，全車對號座或自由席" },
+      { type: "train", img: "images/train_nankai.jpg", title: "南海電鐵 機場急行", sub: "銀色藍橘條紋車身，CP值最高直達難波" },
+      { type: "train", img: "images/train_hanshin.jpg", title: "阪神電鐵 難波線", sub: "白橘/銀橘塗裝，往返千鳥橋與難波" },
+      { type: "train", img: "images/train_jr323.jpg", title: "JR 323系 環狀線/櫻島線", sub: "銀色橘線車身，往大阪站與 USJ 專用" },
+      { type: "train", img: "images/train_jr223.jpg", title: "JR 223系 新快速", sub: "藍白棕條紋，大阪到京都只要 29 分鐘" },
+      { type: "train", img: "images/train_jr221.jpg", title: "JR 221系 奈良線/嵯峨野線", sub: "米白底咖啡條紋，往宇治、嵐山主力車" },
+      { type: "train", img: "images/train_keihan.jpg", title: "京阪電鐵 本線", sub: "綠白或紅黃車身，8 分鐘直達祇園四條" }
+    ];
+
+    // ==========================================
+    // 3. 打包檢查表資料
+    // ==========================================
+    const PACKING_ITEMS = [
+      { id: "p1", text: "護照正本（效期須大於 6 個月）＋ 2 吋證件照備用" },
+      { id: "p2", text: "台灣汽車駕照正本 ＋ 日文譯本（Day 2 卡丁車必備！）" },
+      { id: "p3", text: "iPhone Apple Pay 加入 ICOCA / Suica 並儲值 5,000 円以上" },
+      { id: "p4", text: "Visit Japan Web (VJW) 入境 QR Code 截圖存相簿" },
+      { id: "p5", text: "兩棟 Airbnb 電子密碼與門廳寄放資訊離線截圖" },
+      { id: "p6", text: "USJ 門票 / 快通 / 天橋立一日遊 / 卡丁車 Klook 憑證" },
+      { id: "p7", text: "日幣現鈔（建議每人至少帶 30,000–50,000 円，含 10,000 救急金）" },
+      { id: "p8", text: "洋蔥式防寒衣物：發熱衣、刷毛中層、防風羽絨大衣、圍巾手套" },
+      { id: "p9", text: "極好走深色球鞋/短靴（和服日嚴禁易滑底鞋）" },
+      { id: "p10", text: "行動電源 (隨身手提上機，嚴禁託運)、充電線、萬國轉接頭" },
+      { id: "p11", text: "海外旅遊平安險 ＋ 不便險保單電子檔" },
+      { id: "p12", text: "摺疊行李袋 / 壓縮袋 / 氣泡紙（模型公仔防爆箱必備）" }
+    ];
+
+    // ==========================================
+    // 4. 介面邏輯控制
+    // ==========================================
+    let currentDayIdx = 0;
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderDayStrip() {
+      const strip = document.getElementById('day-strip');
+      strip.innerHTML = DAYS_DATA.map((d, idx) => `
+        <div class="day-pill ${idx === currentDayIdx ? 'active' : ''}" onclick="selectDay(${idx})">
+          <span class="d-num">${d.day}</span>
+          <span class="d-date">${d.date}</span>
+        </div>
+      `).join('');
+    }
+
+    function selectDay(idx) {
+      currentDayIdx = idx;
+      renderDayStrip();
+      renderDayContent();
+    }
+
+    function renderDayContent() {
+      const d = DAYS_DATA[currentDayIdx];
+      const container = document.getElementById('day-content');
+      const itemsHtml = d.items.map((item, i) => `
+        <div class="timeline-item ${i === 0 ? 'open' : ''}">
+          <div class="timeline-head" onclick="this.parentElement.classList.toggle('open')">
+            <span class="t-time">${item.time}</span>
+            <div class="t-main">
+              <div class="t-title">${item.title}</div>
+              <div class="t-meta">
+                <span class="tag tag-matcha">${item.badge}</span>
+                <span>點擊看詳情與導航</span>
+              </div>
+            </div>
+            <span class="t-chevron">▼</span>
+          </div>
+          <div class="timeline-body">
+            <p>${item.detail}</p>
+            ${item.alert ? `<div class="t-alert">${item.alert}</div>` : ''}
+            ${item.map ? `<a href="${item.map}" target="_blank" class="btn-map-sm">🗺️ 開啟 Google Maps 路線</a>` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="day-banner">
+          <span class="section-label">${d.day}・${d.date}</span>
+          <h3 class="serif">${d.title}</h3>
+          <div class="day-route-chain">📍 ${d.route}</div>
+          <a href="${d.fullMap}" target="_blank" class="btn-map-primary">🗺️ 開啟當日總覽地圖</a>
+        </div>
+        ${itemsHtml}
+      `;
+    }
+
+    function renderPhotos(filter = 'all') {
+      const grid = document.getElementById('photo-grid');
+      const filtered = filter === 'all' ? PHOTOS_DATA : PHOTOS_DATA.filter(p => p.type === filter);
+      grid.innerHTML = filtered.map((p) => `
+        <div class="photo-card" onclick="openLightbox('${p.img}', '${p.title.replace(/'/g, "\\'")}', '${p.sub.replace(/'/g, "\\'")}')">
+          <img src="${p.img}" alt="${p.title}" loading="lazy">
+          <div class="photo-caption">
+            <div class="photo-title">${p.title}</div>
+            <div class="photo-sub">${p.sub}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterPhotos(type, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPhotos(type);
+    }
+
+    function openLightbox(img, title, desc) {
+      document.getElementById('lb-img').src = img;
+      document.getElementById('lb-title').textContent = title;
+      document.getElementById('lb-desc').textContent = desc;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox(e, force) {
+      if (force || e.target.id === 'lightbox') {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    // Packing Checklist with LocalStorage
+    const STORE_KEY = 'kansai_editorial_pack_v1';
+    function renderChecklist() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) {}
+      const wrap = document.getElementById('checklist-items');
+      wrap.innerHTML = PACKING_ITEMS.map(item => {
+        const isChecked = !!saved[item.id];
+        return `
+          <label class="check-item ${isChecked ? 'checked' : ''}">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="togglePack('${item.id}', this)">
+            <span>${item.text}</span>
+          </label>
+        `;
+      }).join('');
+      updatePackProgress();
+    }
+
+    function togglePack(id, cb) {
+      cb.parentElement.classList.toggle('checked', cb.checked);
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) {}
+      saved[id] = cb.checked;
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (e) {}
+      updatePackProgress();
+    }
+
+    function updatePackProgress() {
+      const total = PACKING_ITEMS.length;
+      const checked = document.querySelectorAll('#checklist-items input:checked').length;
+      const pct = Math.round((checked / total) * 100);
+      document.getElementById('pack-pct').textContent = `${checked}/${total} (${pct}%)`;
+      document.getElementById('pack-bar').style.width = `${pct}%`;
+    }
+
+    function resetChecklist() {
+      try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+      renderChecklist();
+      showToast('已重置打包清單');
+    }
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt).then(() => showToast('已複製地址：' + txt));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDayStrip();
+      renderDayContent();
+      renderPhotos('all');
+      renderChecklist();
+    });
+  </script>
+</body>
+</html>
