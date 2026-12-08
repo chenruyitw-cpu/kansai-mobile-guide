@@ -1106,9 +1106,9 @@
       </div>
       <div class="filter-row">
         <button class="filter-btn active" onclick="filterTransit('transfers', this)">轉乘說明 (6)</button>
-        <button class="filter-btn" onclick="filterTransit('platform', this)">月台與構內圖 (14)</button>
+        <button class="filter-btn" onclick="filterTransit('platform', this)">月台與構內圖 (16)</button>
         <button class="filter-btn" onclick="filterTransit('train', this)">列車外觀 (7)</button>
-        <button class="filter-btn" onclick="filterTransit('all', this)">全部圖片 (21)</button>
+        <button class="filter-btn" onclick="filterTransit('all', this)">全部圖片 (23)</button>
       </div>
       <div id="transfer-guide-wrap" class="transfer-list"></div>
       <div class="photo-grid" id="photo-grid" style="display:none;"></div>
@@ -1330,9 +1330,10 @@
 
   <script>
     // ==========================================
-    // 1. 圖片資料庫 (21 張站內照片與構內圖)
+    // 1. 圖片資料庫 (23 張站內照片與構內圖)
     // ==========================================
     const PHOTOS_DATA = [
+      { type: "platform", img: "images/map_kix_t1_4f.svg", title: "關西機場 T1 關鍵動線示意圖", sub: "4F 退稅 KIOSK（B–C／E–F 間）與中央安檢位置、1F 入境上 2F 空橋動線" },
       { type: "platform", img: "images/kix_fare_gates.jpg", title: "關西機場站改札口大廳", sub: "左邊橘紅南海電鐵閘門、右邊藍色 JR 閘門，刷手機直接進站" },
       { type: "platform", img: "images/platform_kix_nankai.jpg", title: "關空・南海 1/2 號月台", sub: "Day 1 搭南海空港急行往難波，認明橘紅色南海標誌" },
       { type: "platform", img: "images/platform_kix.jpg", title: "關空・JR 3/4 號月台", sub: "Day 8 搭 HARUKA 抵達關西機場的 JR 月台" },
@@ -1343,6 +1344,7 @@
       { type: "platform", img: "images/platform_nishikujo_hanshin.jpg", title: "阪神西九條站月台", sub: "3F 西改札出站下樓，正前方即 JR 西九條站，全程有屋簷" },
       { type: "platform", img: "images/platform_nishikujo_jr.jpg", title: "JR 西九條站 1–3 號月台", sub: "1 號往大阪／京橋（環狀線外回）；2/3 號往環球城站 (USJ)" },
       { type: "platform", img: "images/platform_osaka.jpg", title: "JR 大阪站 7・8 號月台", sub: "JR 京都線新快速月台，Day 4 備案往京都站" },
+      { type: "platform", img: "images/map_kyoto_station.gif", title: "JR 京都站官方 3D 構內圖", sub: "對照 8–10 號奈良線、最西側 30 號 HARUKA／31–34 號嵯峨野線、南側八条東口" },
       { type: "platform", img: "images/platform_kyoto_nara.jpg", title: "JR 京都站 8・9 號月台", sub: "JR 奈良線月台，2026/3 改點後各車種皆停稻荷與宇治" },
       { type: "platform", img: "images/platform_jr_inari.jpg", title: "JR 稻荷站外觀", sub: "對面就是伏見稻荷大社鳥居，步行 4 分鐘回蘭花邸" },
       { type: "platform", img: "images/platform_fushimi_inari.jpg", title: "京阪伏見稻荷站月台", sub: "1 號往祇園四條（出站有斜坡，走 80 公尺到蘭花邸），只搭準急或普通" },
@@ -1380,7 +1382,7 @@
             transport: "南海電鐵 空港急行・44分・970円",
             detail: "入境時可用共同自助通關機（晶片護照＋VJW QR Code），人多可直接排一般人工通道。上 2F 過空橋進左側橘紅招牌「南海改札口」，下至 1/2 號月台搭空港急行往難波（直接刷 ICOCA，舊套票已停售）。抵難波後大行李先放置物櫃（約 800円/箱），在地下街吃午餐。",
             map: "https://www.google.com/maps/dir/?api=1&origin=Kansai+International+Airport&destination=Nankai+Namba+Station&travelmode=transit",
-            photos: ["images/kix_fare_gates.jpg", "images/platform_kix_nankai.jpg"],
+            photos: ["images/map_kix_t1_4f.svg", "images/kix_fare_gates.jpg", "images/platform_kix_nankai.jpg"],
             video: { label: "關空搭南海電鐵走法影片", url: "https://www.youtube.com/results?search_query=關西機場+南海電鐵+搭車+走法" }
           },
           {
@@ -1491,7 +1493,7 @@
       },
       {
         day: "D3", date: "1/13 週三",
-        title: "日本環球影城 USJ（或單人備案：余吳湖／加太）",
+        title: "日本環球影城 USJ（附 Solo 神戶山海線）",
         stops: [
           { name: "千鳥橋民宿", lat: 34.6826, lng: 135.4616, query: "3 Chome-12-2 Baika, Konohana Ward, Osaka" },
           { name: "西九條站轉乘", lat: 34.6828, lng: 135.4668, query: "Nishikujo Station, Osaka" },
@@ -1512,25 +1514,24 @@
           },
           {
             time: "全日",
-            title: "USJ 園區遊玩",
+            title: "USJ 園區遊玩 ＆ 返程千鳥橋",
             transport: "園內步行・已購門票",
-            detail: "依實際購票與快通時段安排，主要目標為超級任天堂世界（瑪利歐賽車、咚奇剛）、哈利波特禁忌之旅、飛天翼龍／好萊塢美夢。20:30 閉園後原路回千鳥橋，可在站前 MaxValu 買宵夜。",
+            detail: "依實際購票與快通時段安排，主要目標為超級任天堂世界（瑪利歐賽車、咚奇剛）、哈利波特禁忌之旅、飛天翼龍／好萊塢美夢。20:30 閉園後原路搭 JR 轉阪神回千鳥橋，可在站前 MaxValu 買宵夜。",
             map: "https://www.google.com/maps/dir/?api=1&origin=Universal+Studios+Japan,+Osaka&destination=3+Chome-12-2+Baika,+Konohana+Ward,+Osaka,+554-0013&travelmode=transit"
           },
           {
-            time: "備案 A",
-            title: "[單人分流] 滋賀余吳湖 ＆ 長濱黑壁廣場",
-            transport: "JR 新快速＋北陸本線・約 1小時45分",
-            detail: "出發前 3–5 天看氣象，若滋賀北部有降雪或積雪時採用。08:30 從千鳥橋經西九條到 JR 大阪站 7/8 號月台搭琵琶湖線新快速（非直達車於米原／長濱換北陸本線）到余吳站，下午南下長濱逛黑壁廣場與豊公園。",
-            note: "北陸本線班距約 1 小時 1 班，出發前先查好米原的轉車時刻，並穿防水防滑鞋。",
-            map: "https://www.google.com/maps/dir/?api=1&origin=3+Chome-12-2+Baika,+Konohana+Ward,+Osaka,+554-0013&destination=Lake+Yogo,+Nagahama,+Shiga&travelmode=transit"
+            time: "Solo",
+            title: "[單人分流主案] 神戶山海線（北野・鹽屋・舞子大橋・舊居留地）",
+            transport: "阪神電鐵 490円 ＋ JR 神戶線",
+            detail: "• 09:00–09:40 千鳥橋搭阪神至神戶三宮（490円）\n• 09:55–11:45 北野異人館街（星巴克北野物語館、洋房群、北野天滿神社看神戶港）\n• 12:00–13:15 三宮／元町午餐\n• 13:30–15:00 JR 普通車直達「鹽屋站」（海景平交道、舊古根漢洋館、復古坡道）\n• 15:15–17:30 JR 至「舞子公園 ＆ 舞子海上散步道」（週三有開，平日 250円、營業至 18:00／最終入館 17:30，看約 17:10 明石海峽大橋日落點燈）\n• 17:55–19:30 JR 回元町・舊居留地賞點燈與晚餐 ➔ 19:45 搭阪神回千鳥橋",
+            map: "https://www.google.com/maps/dir/Chidoribashi+Station,+Osaka/Kitano+Ijinkan-gai,+Kobe/Shioya+Station,+Kobe/Maiko+Marine+Promenade,+Kobe/Former+Foreign+Settlement+of+Kobe/Chidoribashi+Station,+Osaka/"
           },
           {
-            time: "備案 B",
-            title: "[單人分流] 住吉大社 ＆ 和歌山加太漁村",
-            transport: "南海本線＋南海加太線",
-            detail: "若無雪改走海邊路線。09:30 到難波轉南海本線普通車到住吉大社站；12:30 搭普通車南下 2 站到「堺站」，換南海特急サザン（自由席免加價）或急行到終點「和歌山市站」，站內換南海加太線（30 分一班，約 25 分）抵加太站看漁村與夕陽。",
-            map: "https://www.google.com/maps/dir/?api=1&origin=Sumiyoshi+Taisha,+Osaka&destination=Kada+Station,+Wakayama&travelmode=transit"
+            time: "備案",
+            title: "[Solo 彈性備案] 和歌山加太線 ／ 雨天大阪海遊館",
+            transport: "依當天心情與天氣切換",
+            detail: "1. 漁村小火車案：和歌山・加太線，可用南海「加太觀光數位套票」（一般版 2,120円／特急對號版 2,670円）。\n2. 雨天／市區輕鬆案：大阪海遊館（門票 2,700–2,800円）＋ 天保山免費渡船，或中崎町老屋咖啡（奈良作最末備案）。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=Chidoribashi+Station,+Osaka&destination=Osaka+Aquarium+Kaiyukan&travelmode=transit"
           }
         ]
       },
@@ -1664,7 +1665,7 @@
             transport: "JR 奈良線＋嵯峨野線・約 25分・240円",
             detail: "從 JR 稻荷站 1 號月台（往京都，全車種皆停）坐 2 站（5分）抵 JR 京都站，免出站往車站最西側走到底（步行 5–7 分）至 31–34 號月台轉 JR 嵯峨野線，普通或快速皆停「嵯峨嵐山站」。1 月嵐山小火車停駛且河谷風大，穿保暖外套。",
             map: "https://www.google.com/maps/dir/?api=1&origin=23-18+Fukakusa+Shimoyokonawacho,+Fushimi+Ward,+Kyoto,+612-0045&destination=Saga-Arashiyama+Station&travelmode=transit",
-            photos: ["images/platform_kyoto_nara.jpg", "images/train_jr221.jpg"],
+            photos: ["images/map_kyoto_station.gif", "images/platform_kyoto_nara.jpg", "images/train_jr221.jpg"],
             video: { label: "京都站轉 JR 嵯峨野線月台走法", url: "https://www.youtube.com/results?search_query=京都駅+嵯峨野線+31+32+33+乗り換え" }
           },
           {
@@ -1719,7 +1720,8 @@
             transport: "JR 奈良線 5分・150円 ＋ Klook 專車 (已付清)",
             detail: "JR 稻荷站 1 號月台（全車種皆停）抵京都站 8/9/10 號月台後，走南側「八条東口／八条口（新幹線方向）」出站。實際出門時間依 Klook 憑證報到時間往前推 30 分鐘，08:45 專車發車（車程約 100 分）。",
             note: "1. 不要走到北側京都塔的「烏丸口」。\n2. 前一晚 21:00 前留意 Email／LINE／WhatsApp 導遊通知（車牌與舉牌顏色），巴士逾時不候。",
-            map: "https://www.google.com/maps/dir/?api=1&origin=23-18+Fukakusa+Shimoyokonawacho,+Fushimi+Ward,+Kyoto,+612-0045&destination=Kyoto+Station+Hachijo+Exit&travelmode=transit"
+            map: "https://www.google.com/maps/dir/?api=1&origin=23-18+Fukakusa+Shimoyokonawacho,+Fushimi+Ward,+Kyoto,+612-0045&destination=Kyoto+Station+Hachijo+Exit&travelmode=transit",
+            photos: ["images/map_kyoto_station.gif", "images/platform_kyoto_nara.jpg"]
           },
           {
             time: "10:30",
@@ -1764,7 +1766,7 @@
             detail: "【方案 A｜JR 特急 HARUKA（合計 2,850円/人）】\n最晚 09:00 從蘭花邸出發，走 4 分到 JR 稻荷搭 2 站到京都站（150円），7 人推大行李搭大電梯穿過自由通路，依 LED 看板前往月台（多為 30 號），搭 10:00 前後 HARUKA（2026/11 起外籍優惠指定席最新票價 2,700円），約 11:20 抵關空 T1。\n【方案 B｜10 人座海獅包車送機（約 5,000–6,500円/人）】\n整車約 3.5–4.5 萬円 ÷ 7 人。09:30 蘭花邸門口上車（多 30 分整理行李與吃早餐），約 11:00–11:15 直達 T1 4F 出境大廳門口，免搬行李轉車。\n【突發備案｜利木津巴士（共 2,950円/人）】\n若鐵路停駛，至京都站八條口 H2 站牌搭巴士（最新票價 2,800円，全車預約制，85–90 分）。",
             note: "星宇 JX823（14:00 起飛）需預留免稅 KIOSK 確認與安檢時間，無論選哪個方案，最晚須於 11:30 前抵達 T1。",
             map: "https://www.google.com/maps/dir/?api=1&origin=Kyoto+Station,+Kyoto&destination=Kansai+International+Airport&travelmode=transit",
-            photos: ["images/platform_jr_inari.jpg", "images/platform_kyoto_nara.jpg", "images/platform_kyoto_haruka.jpg", "images/train_haruka.jpg", "images/platform_kix.jpg"],
+            photos: ["images/map_kyoto_station.gif", "images/platform_jr_inari.jpg", "images/platform_kyoto_nara.jpg", "images/platform_kyoto_haruka.jpg", "images/train_haruka.jpg", "images/platform_kix.jpg"],
             video: { label: "京都站走到 HARUKA 30號月台影片", url: "https://www.youtube.com/results?search_query=京都車站+HARUKA+30號月台+走法" }
           },
           {
@@ -1773,7 +1775,9 @@
             transport: "星宇 14:00 起飛 ／ 捷星 14:55 起飛（皆抵 TPE T1）",
             detail: "1. 先推行李到 4F「免稅自助機台 (KIOSK)」掃實體護照（或連專用 Wi-Fi 走 VJW）。\n2. 綠燈代表通過，可直接去航空公司櫃檯託運；紅燈則帶護照、收據與免稅品去旁邊海關人工查驗。\n3. 完成後託運、過安檢出境，13:20 各自前往登機門（星宇 JX823 16:20 抵 TPE T1；捷星 GK55 17:20 抵 TPE T1，實際航廈以登機證為準）。",
             note: "有買免稅品的人，務必先過 4F 自助機台再託運行李，不要直接去櫃檯排隊。",
-            map: "https://www.google.com/maps/dir/?api=1&origin=Kansai+Airport+Station&destination=Kansai+International+Airport+Terminal+1&travelmode=transit"
+            map: "https://www.google.com/maps/dir/?api=1&origin=Kansai+Airport+Station&destination=Kansai+International+Airport+Terminal+1&travelmode=transit",
+            photos: ["images/map_kix_t1_4f.svg"],
+            video: { label: "關西機場官方即時數位平面圖", url: "https://platinumaps.jp/d/kix/" }
           }
         ]
       }
@@ -1822,7 +1826,7 @@
           "出北改札走左側長手扶梯或電梯下到 B1 地下連通道，跟著「阪神・近鉄」指標走 5–7 分到 B2「阪神大阪難波站」。",
           "刷卡進站下 3 號月台搭【阪神難波線】往尼崎／神戶（9分，290円，只搭普通／區間準急／準急，快速急行不停）到千鳥橋，走南口步行 4 分到民宿。"
         ],
-        photos: ["images/kix_fare_gates.jpg", "images/platform_kix_nankai.jpg", "images/map_nankai_namba.jpg", "images/platform_namba_hanshin.jpg", "images/platform_chidoribashi.jpg"],
+        photos: ["images/map_kix_t1_4f.svg", "images/kix_fare_gates.jpg", "images/platform_kix_nankai.jpg", "images/map_nankai_namba.jpg", "images/platform_namba_hanshin.jpg", "images/platform_chidoribashi.jpg"],
         videos: [
           { label: "關空搭南海電鐵影片", url: "https://www.youtube.com/results?search_query=關西機場+南海電鐵+搭車+走法" },
           { label: "南海難波轉阪神走法影片", url: "https://www.youtube.com/results?search_query=南海難波+轉乘+阪神大阪難波+走法" }
@@ -1886,8 +1890,9 @@
           "<b>往宇治</b>：走 4 分到「JR 稻荷站」2 號月台，2026/3 改點後全車種（快速／區間快速／普通）皆停稻荷與宇治，13–17 分直達（240円）。",
           "<b>往嵐山</b>：JR 稻荷 1 號月台搭至京都站（5分），免出站往最西側走 5–7 分至 31–34 號月台換 JR 嵯峨野線（普通／快速皆停嵯峨嵐山，共約 25 分，240円）。嵐山往金閣寺搭嵐電（250円下車刷卡）須於「帷子ノ辻站」站內免費換北野線至北野白梅町，再轉公車 204／205（230円）。"
         ],
-        photos: ["images/platform_fushimi_inari.jpg", "images/platform_jr_inari.jpg", "images/train_jr221.jpg"],
+        photos: ["images/map_kyoto_station.gif", "images/platform_fushimi_inari.jpg", "images/platform_jr_inari.jpg", "images/train_jr221.jpg"],
         videos: [
+          { label: "JR 京都站官方 3D 構內圖", url: "https://3dmap.jrnc.jp/JRW/mobile/#/kyotoja/" },
           { label: "京都站轉嵯峨野線影片", url: "https://www.youtube.com/results?search_query=京都駅+嵯峨野線+31+32+33+乗り換え" }
         ],
         map: "https://www.google.com/maps/dir/?api=1&origin=Fushimi-Inari+Station&destination=Gion-Shijo+Station&travelmode=transit"
@@ -1901,8 +1906,9 @@
           "<b>方案 B（10 人座海獅包車，約 5,000–6,500円/人）</b>：整車約 3.5–4.5 萬円 ÷ 7 人，09:30 蘭花邸門口上車直達 T1 4F 出境門口（約 11:00–11:15 到），免搬行李轉車。",
           "<b>鐵路停駛備案（利木津巴士，2,950円/人）</b>：至京都站八條口 H2 站牌搭車（最新票價 2,800円，全車預約制，85–90 分）。"
         ],
-        photos: ["images/platform_kyoto_haruka.jpg", "images/train_haruka.jpg", "images/platform_kix.jpg"],
+        photos: ["images/map_kyoto_station.gif", "images/platform_kyoto_haruka.jpg", "images/train_haruka.jpg", "images/platform_kix.jpg", "images/map_kix_t1_4f.svg"],
         videos: [
+          { label: "關西機場官方即時數位地圖", url: "https://platinumaps.jp/d/kix/" },
           { label: "京都站找 HARUKA 30號月台影片", url: "https://www.youtube.com/results?search_query=京都車站+HARUKA+30號月台+走法" }
         ],
         map: "https://www.google.com/maps/dir/?api=1&origin=Kyoto+Station&destination=Kansai-Airport+Station&travelmode=transit"
