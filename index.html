@@ -1141,7 +1141,7 @@
         </div>
         <div class="info-row">
           <span class="info-key">8 天交通車資</span>
-          <span class="info-val">約 NT$ 2,014（9,590 円）</span>
+          <span class="info-val">約 NT$ 2,120（HARUKA 方案約 10,090 円；若 D8 改包車約多 NT$ 500–800/人）</span>
         </div>
         <div class="info-row">
           <span class="info-key">餐費與宵夜</span>
@@ -1643,60 +1643,71 @@
       },
       {
         day: "D6", date: "1/16 週六",
-        title: "嵐山竹林・天龍寺・金閣寺・四條河原町",
+        title: "嵐山倒 U 型漫步・金閣寺・四條河原町",
         stops: [
           { name: "JR 稻荷站", lat: 34.9669, lng: 135.7707, query: "Inari Station, Kyoto" },
-          { name: "JR 京都站轉乘", lat: 34.9858, lng: 135.7588, query: "Kyoto Station" },
-          { name: "嵯峨嵐山 / 竹林", lat: 35.0168, lng: 135.6713, query: "Arashiyama Bamboo Grove, Kyoto" },
+          { name: "JR 嵯峨嵐山站", lat: 35.0185, lng: 135.6812, query: "Saga-Arashiyama Station, Kyoto" },
+          { name: "野宮神社 / 竹林小徑", lat: 35.0177, lng: 135.6742, query: "Nonomiya Shrine, Kyoto" },
+          { name: "天龍寺 (北門進・正門出)", lat: 35.0157, lng: 135.6738, query: "Tenryu-ji Temple, Kyoto" },
+          { name: "渡月橋 / % ARABICA", lat: 35.0136, lng: 135.6768, query: "% ARABICA Kyoto Arashiyama" },
+          { name: "嵐電嵐山站", lat: 35.0153, lng: 135.6779, query: "Arashiyama Station (Keifuku)" },
           { name: "金閣寺", lat: 35.0394, lng: 135.7292, query: "Kinkaku-ji, Kyoto" },
           { name: "四條河原町", lat: 35.0038, lng: 135.7688, query: "Shijo Kawaramachi, Kyoto" },
           { name: "返回伏見稻荷", lat: 34.9668, lng: 135.7692, query: "Fushimi-Inari Station, Kyoto" }
         ],
         mapImg: "",
-        fullMap: "https://www.google.com/maps/dir/23-18+Fukakusa+Shimoyokonawacho,+Fushimi+Ward,+Kyoto,+612-0045/Saga-Arashiyama+Station,+Kyoto/Arashiyama+Bamboo+Grove,+Kyoto/Kinkaku-ji,+Kyoto/Shijo+Kawaramachi,+Kyoto/Fushimi-Inari+Station,+Kyoto/",
+        fullMap: "https://www.google.com/maps/dir/Saga-Arashiyama+Station,+Kyoto/Nonomiya+Shrine,+Kyoto/Arashiyama+Bamboo+Grove,+Kyoto/Tenryu-ji+North+Gate,+Kyoto/Tenryu-ji,+Kyoto/%25+ARABICA+Kyoto+Arashiyama,+Kyoto/Arashiyama+Station+(Keifuku),+Kyoto/Kinkaku-ji,+Kyoto/Shijo+Kawaramachi,+Kyoto/",
         items: [
           {
             time: "08:30",
-            title: "前往嵐山",
+            title: "蘭花邸出發前往嵐山",
             transport: "JR 奈良線＋嵯峨野線・約 25分・240円",
-            detail: "從 JR 稻荷站搭至京都站（5分），站內往西側走到 31–34 號月台轉 JR 嵯峨野線抵「嵯峨嵐山站」。1 月嵐山小火車停駛且河邊風大，穿保暖外套。",
+            detail: "從 JR 稻荷站 1 號月台（往京都，全車種皆停）坐 2 站（5分）抵 JR 京都站，免出站往車站最西側走到底（步行 5–7 分）至 31–34 號月台轉 JR 嵯峨野線，普通或快速皆停「嵯峨嵐山站」。1 月嵐山小火車停駛且河谷風大，穿保暖外套。",
             map: "https://www.google.com/maps/dir/?api=1&origin=23-18+Fukakusa+Shimoyokonawacho,+Fushimi+Ward,+Kyoto,+612-0045&destination=Saga-Arashiyama+Station&travelmode=transit",
             photos: ["images/platform_kyoto_nara.jpg", "images/train_jr221.jpg"],
             video: { label: "京都站轉 JR 嵯峨野線月台走法", url: "https://www.youtube.com/results?search_query=京都駅+嵯峨野線+31+32+33+乗り換え" }
           },
           {
             time: "09:15",
-            title: "竹林小徑・天龍寺・渡月橋",
-            transport: "步行約 1.5 公里",
-            detail: "依序走竹林小徑、參觀天龍寺庭園，走到渡月橋旁可買 % ARABICA 咖啡休息。",
-            map: "https://www.google.com/maps/dir/?api=1&origin=Saga-Arashiyama+Station&destination=%25+ARABICA+Kyoto+Arashiyama&travelmode=transit"
+            title: "嵐山 7 點倒 U 型不回頭路線（停留至 13:30）",
+            transport: "步行約 2 公里（含午餐與咖啡約 3–4 小時）",
+            detail: "順序：JR 嵯峨嵐山站（南口）➔ 野宮神社 ➔ 竹林小徑 ➔ 天龍寺北門購票進場 ➔ 逛完曹源池庭園由正門（東門）回嵐山大街 ➔ 渡月橋 ＆ % ARABICA ➔ 嵐電嵐山站。\n彈性景點：竹林小徑往北多走 10 分可到「常寂光寺」（門票 500円、石階較陡，來回含參觀約多 50–60 分；若遇下雪可加進去，無雪看體力決定）。",
+            note: "天龍寺北門庭園門票 500 円只收現金，記得先備好零錢。",
+            map: "https://www.google.com/maps/dir/Saga-Arashiyama+Station,+Kyoto/Nonomiya+Shrine,+Kyoto/Arashiyama+Bamboo+Grove,+Kyoto/Tenryu-ji+North+Gate,+Kyoto/%25+ARABICA+Kyoto+Arashiyama,+Kyoto/Arashiyama+Station+(Keifuku),+Kyoto/"
           },
           {
-            time: "12:30",
-            title: "嵐電轉公車前往金閣寺",
-            transport: "嵐電 250円 ＋ 公車 230円・約 35分",
-            detail: "在嵐電嵐山站搭車至終點「北野白梅町站」，出站轉公車 204 或 205 到「金閣寺道」下車參觀金閣寺。若上午在嵐山逛較久，金閣寺可視體力決定是否略過。",
+            time: "13:30",
+            title: "嵐山前往金閣寺（雙交通方案）",
+            transport: "嵐電＋公車 480円 ／ 或計程車約 750–850円/人",
+            detail: "【方案 A｜嵐電＋市公車（共 480円）】在嵐電嵐山站搭車（均一價 250円，下車才刷 ICOCA），於「帷子ノ辻站」站內免費轉北野線至終點「北野白梅町」，過馬路搭市公車 204／205（230円）至「金閣寺道」（或於北野白梅町站前改搭 2 台計程車 5 分，約 800円/車）。\n【方案 B｜省時直達】7 人直接在嵐山分搭 2 台計程車去金閣寺（15–20 分，約 2,500–3,000円/車，每人約 750–850円），省約 30 分鐘。",
             map: "https://www.google.com/maps/dir/?api=1&origin=Arashiyama+Station+(Keifuku)&destination=Kinkaku-ji,+Kyoto&travelmode=transit"
           },
           {
-            time: "15:00",
-            title: "四條河原町 ＆ 錦市場逛街・回民宿",
+            time: "14:15",
+            title: "參觀金閣寺（14:15 – 15:30）",
+            transport: "門票 500円（建議備現金）・17:00 關門",
+            detail: "冬日下午 2–3 點斜陽較順光，逛完鏡湖池與舍利殿約需 1 小時左右。",
+            map: "https://www.google.com/maps/dir/?api=1&origin=Kinkakuji-michi+Bus+Stop,+Kyoto&destination=Kinkaku-ji,+Kyoto&travelmode=transit"
+          },
+          {
+            time: "16:00",
+            title: "四條河原町商圈逛街晚餐・回民宿（略過錦市場）",
             transport: "公車 230円（或計程車）／回程京阪 220円",
-            detail: "金閣寺前搭公車 205 或 12 到四條河原町，逛新京極、BAL、Bic Camera。20:30 從祇園四條搭京阪本線（準急／普通）回伏見稻荷。",
-            note: "週六下午京都公車容易塞車與客滿，7 人分搭 2 台計程車到河原町每車約 2,200–2,600円（每人攤約 700円），省時很多。",
+            detail: "金閣寺前搭公車 205 或 12 到四條河原町（略過 17:00 收攤的錦市場），直接逛新京極通、Bic Camera、BAL 與藥妝服飾（營業至 20:00–21:00）並吃晚餐。20:30 從祇園四條搭京阪本線往大阪方向回伏見稻荷（8分，220円）。",
+            note: "1. 週六下午公車常塞車客滿，7 人分搭 2 台計程車到河原町約 2,200–2,600円/車（每人約 700円）。\n2. 晚上祇園四條回程只搭「準急或普通」，特急與急行不停伏見稻荷。",
             map: "https://www.google.com/maps/dir/?api=1&origin=Kinkaku-ji,+Kyoto&destination=Shijo+Kawaramachi,+Kyoto&travelmode=transit"
           }
         ]
       },
       {
         day: "D7", date: "1/17 週日",
-        title: "天橋立・伊根舟屋一日遊・晚上民宿吃壽喜燒",
+        title: "天橋立・伊根舟屋一日遊・晚間自由晚餐",
         stops: [
           { name: "JR 稻荷站", lat: 34.9669, lng: 135.7707, query: "Inari Station, Kyoto" },
           { name: "京都站八條口", lat: 34.9845, lng: 135.7588, query: "Kyoto Station Hachijo Exit" },
           { name: "天橋立 View Land", lat: 35.5579, lng: 135.1844, query: "Amanohashidate View Land, Kyoto" },
           { name: "伊根舟屋", lat: 35.6746, lng: 135.2886, query: "Ine no Funaya, Kyoto" },
-          { name: "LIFE 伏見深草店", lat: 34.9624, lng: 135.7676, query: "ライフ 伏見深草店" },
+          { name: "京都站解散", lat: 34.9858, lng: 135.7588, query: "Kyoto Station" },
           { name: "蘭花邸", lat: 34.9665, lng: 135.7697, query: "23-18 Fukakusa Shimoyokonawacho, Fushimi Ward, Kyoto" }
         ],
         mapImg: "",
@@ -1706,7 +1717,8 @@
             time: "08:05",
             title: "前往京都站八條口搭一日遊巴士",
             transport: "JR 奈良線 5分・150円 ＋ Klook 專車 (已付清)",
-            detail: "JR 稻荷站搭到京都站，08:25–08:30 在八條口指定乘車處（依 Klook 憑證）出示 QR Code 上車，08:45 準時發車，車程約 100 分鐘。",
+            detail: "JR 稻荷站 1 號月台（全車種皆停）抵京都站 8/9/10 號月台後，走南側「八条東口／八条口（新幹線方向）」出站。實際出門時間依 Klook 憑證報到時間往前推 30 分鐘，08:45 專車發車（車程約 100 分）。",
+            note: "1. 不要走到北側京都塔的「烏丸口」。\n2. 前一晚 21:00 前留意 Email／LINE／WhatsApp 導遊通知（車牌與舉牌顏色），巴士逾時不候。",
             map: "https://www.google.com/maps/dir/?api=1&origin=23-18+Fukakusa+Shimoyokonawacho,+Fushimi+Ward,+Kyoto,+612-0045&destination=Kyoto+Station+Hachijo+Exit&travelmode=transit"
           },
           {
@@ -1714,6 +1726,7 @@
             title: "天橋立飛龍觀 ＆ 智恩寺",
             transport: "單軌電車／吊椅 ＋ 步行（停留約 2.5 小時）",
             detail: "上 View Land 展望台看沙洲，下山逛智恩寺與迴旋橋，附近吃海鮮丼或智惠之餅當午餐。",
+            note: "1 月日本海側海風強，體感比京都市區低 3–5°C，務必帶防風外套、毛帽、手套與暖暖包。",
             map: "https://www.google.com/maps/dir/?api=1&origin=Amanohashidate+View+Land&destination=Chion-ji,+Miyazu,+Kyoto&travelmode=transit"
           },
           {
@@ -1725,16 +1738,16 @@
           },
           {
             time: "18:15",
-            title: "LIFE 超市買食材 ➔ 蘭花邸煮和牛壽喜燒",
-            transport: "JR 奈良線 5分・150円 ＋ 步行 5 分",
-            detail: "從京都站搭回 JR 稻荷站，步行至大型超市 LIFE 伏見深草店（開到 22:00）買和牛、豬肉片、青菜、豆腐、蛋、醬汁與草莓飲料，回民宿自己煮晚餐並整理行李。",
+            title: "晚間自由晚餐（外食或超市熟食・不自煮）",
+            transport: "JR 奈良線 5分・150円",
+            detail: "取消自煮壽喜燒，改為輕鬆用餐：可直接在京都車站地下街、拉麵小路或伏見周邊外食；或搭 JR 回稻荷後順路去 LIFE 伏見深草店（開到 22:00）買現成熟食便當、炸物、草莓與清酒帶回蘭花邸吃，晚上泡湯整理行李。",
             map: "https://www.google.com/maps/dir/?api=1&origin=Kyoto+Station&destination=%E3%83%A9%E3%82%A4%E3%83%95+%E4%BC%8F%E8%A6%8B%E6%B7%B1%E8%8D%89%E5%BA%97&travelmode=transit"
           }
         ]
       },
       {
         day: "D8", date: "1/18 週一",
-        title: "退房・搭 HARUKA 到關西機場・返台",
+        title: "退房・前往關西機場（HARUKA 或包車）・返台",
         stops: [
           { name: "蘭花邸", lat: 34.9665, lng: 135.7697, query: "23-18 Fukakusa Shimoyokonawacho, Fushimi Ward, Kyoto" },
           { name: "JR 稻荷站", lat: 34.9669, lng: 135.7707, query: "Inari Station, Kyoto" },
@@ -1745,27 +1758,20 @@
         fullMap: "https://www.google.com/maps/dir/23-18+Fukakusa+Shimoyokonawacho,+Fushimi+Ward,+Kyoto,+612-0045/Inari+Station,+Kyoto/Kyoto+Station,+Kyoto/Kansai+International+Airport,+Osaka/",
         items: [
           {
-            time: "08:50",
-            title: "退房前往 JR 京都站",
-            transport: "步行 4 分 ＋ JR 奈良線 5分・150円",
-            detail: "09:05 步行到 JR 稻荷站搭 2 站到京都站。7 人推大行李需搭大電梯穿過自由通路，預留 30–40 分鐘轉車比較保險。",
-            map: "https://www.google.com/maps/dir/?api=1&origin=23-18+Fukakusa+Shimoyokonawacho,+Fushimi+Ward,+Kyoto,+612-0045&destination=Kyoto+Station,+Kyoto&travelmode=transit",
-            photos: ["images/platform_jr_inari.jpg", "images/platform_kyoto_nara.jpg"]
-          },
-          {
-            time: "10:00",
-            title: "搭 JR 關空特急 HARUKA 直達關西機場",
-            transport: "HARUKA 特急・約 75–80分・優惠票約 2,200円",
-            detail: "依站內電子看板確認月台（常見為 30 號月台，偶爾改至 7 號等）。若奈良線誤點可順延 10:30 班次；若 JR 停駛，直接到八條口改搭「關空利木津巴士」（85–90 分，2,600円）。",
+            time: "09:00",
+            title: "關西機場交通（雙方案二選一・最晚 11:30 抵機場）",
+            transport: "HARUKA 2,850円 ／ 或 10 人座包車約 5,000–6,500円/人",
+            detail: "【方案 A｜JR 特急 HARUKA（合計 2,850円/人）】\n最晚 09:00 從蘭花邸出發，走 4 分到 JR 稻荷搭 2 站到京都站（150円），7 人推大行李搭大電梯穿過自由通路，依 LED 看板前往月台（多為 30 號），搭 10:00 前後 HARUKA（2026/11 起外籍優惠指定席最新票價 2,700円），約 11:20 抵關空 T1。\n【方案 B｜10 人座海獅包車送機（約 5,000–6,500円/人）】\n整車約 3.5–4.5 萬円 ÷ 7 人。09:30 蘭花邸門口上車（多 30 分整理行李與吃早餐），約 11:00–11:15 直達 T1 4F 出境大廳門口，免搬行李轉車。\n【突發備案｜利木津巴士（共 2,950円/人）】\n若鐵路停駛，至京都站八條口 H2 站牌搭巴士（最新票價 2,800円，全車預約制，85–90 分）。",
+            note: "星宇 JX823（14:00 起飛）需預留免稅 KIOSK 確認與安檢時間，無論選哪個方案，最晚須於 11:30 前抵達 T1。",
             map: "https://www.google.com/maps/dir/?api=1&origin=Kyoto+Station,+Kyoto&destination=Kansai+International+Airport&travelmode=transit",
-            photos: ["images/platform_kyoto_haruka.jpg", "images/train_haruka.jpg", "images/platform_kix.jpg"],
+            photos: ["images/platform_jr_inari.jpg", "images/platform_kyoto_nara.jpg", "images/platform_kyoto_haruka.jpg", "images/train_haruka.jpg", "images/platform_kix.jpg"],
             video: { label: "京都站走到 HARUKA 30號月台影片", url: "https://www.youtube.com/results?search_query=京都車站+HARUKA+30號月台+走法" }
           },
           {
             time: "11:30",
-            title: "抵達關空 T1 ➔ 免稅機台確認 ➔ 託運出境",
-            transport: "星宇 14:00 起飛 ／ 捷星 14:55 起飛",
-            detail: "1. 先推行李到 4F「免稅自助機台 (KIOSK)」掃實體護照（免連 Wi-Fi，3 秒完成）。\n2. 綠燈代表通過，可直接去航空公司櫃檯託運；紅燈則帶護照、收據與免稅品去旁邊海關人工查驗。\n3. 完成後託運、過安檢出境，13:20 各自前往登機門（兩班機抵達桃園常態皆為 T1，以登機證為準）。",
+            title: "抵達關空 T1 ➔ 免稅機台確認 ➔ 託運出境返台",
+            transport: "星宇 14:00 起飛 ／ 捷星 14:55 起飛（皆抵 TPE T1）",
+            detail: "1. 先推行李到 4F「免稅自助機台 (KIOSK)」掃實體護照（或連專用 Wi-Fi 走 VJW）。\n2. 綠燈代表通過，可直接去航空公司櫃檯託運；紅燈則帶護照、收據與免稅品去旁邊海關人工查驗。\n3. 完成後託運、過安檢出境，13:20 各自前往登機門（星宇 JX823 16:20 抵 TPE T1；捷星 GK55 17:20 抵 TPE T1，實際航廈以登機證為準）。",
             note: "有買免稅品的人，務必先過 4F 自助機台再託運行李，不要直接去櫃檯排隊。",
             map: "https://www.google.com/maps/dir/?api=1&origin=Kansai+Airport+Station&destination=Kansai+International+Airport+Terminal+1&travelmode=transit"
           }
@@ -1878,7 +1884,7 @@
         steps: [
           "<b>往祇園／清水寺／河原町</b>：走 1 分到「京阪伏見稻荷站」1 號月台，搭準急或普通（8分，220円）到祇園四條。回程一樣不能搭特急／急行。",
           "<b>往宇治</b>：走 4 分到「JR 稻荷站」2 號月台，2026/3 改點後全車種（快速／區間快速／普通）皆停稻荷與宇治，13–17 分直達（240円）。",
-          "<b>往嵐山</b>：JR 稻荷搭至京都站（5分），沿站內通道往最西側走到 31–34 號月台換 JR 嵯峨野線到嵯峨嵐山站（共約 25 分，240円）。"
+          "<b>往嵐山</b>：JR 稻荷 1 號月台搭至京都站（5分），免出站往最西側走 5–7 分至 31–34 號月台換 JR 嵯峨野線（普通／快速皆停嵯峨嵐山，共約 25 分，240円）。嵐山往金閣寺搭嵐電（250円下車刷卡）須於「帷子ノ辻站」站內免費換北野線至北野白梅町，再轉公車 204／205（230円）。"
         ],
         photos: ["images/platform_fushimi_inari.jpg", "images/platform_jr_inari.jpg", "images/train_jr221.jpg"],
         videos: [
@@ -1887,14 +1893,13 @@
         map: "https://www.google.com/maps/dir/?api=1&origin=Fushimi-Inari+Station&destination=Gion-Shijo+Station&travelmode=transit"
       },
       {
-        badge: "D8 回程｜約 90 分・約 2,350円",
+        badge: "D8 回程｜HARUKA 2,850円 或包車",
         badgeClass: "tag-vermilion",
-        title: "京都蘭花邸 ➔ JR 京都站 ➔ 關西機場 T1",
+        title: "京都蘭花邸 ➔ 關西機場 T1（雙方案二選一）",
         steps: [
-          "從 JR 稻荷站搭奈良線 2 站（5分，150円）到京都站，搭大電梯上樓穿過南北自由通路。",
-          "看站內 LED 發車看板確認 HARUKA 月台（多為烏丸中央口旁的 30 號月台，少數班次會調到 7 號等）。",
-          "搭 10:00 前後的【JR 關空特急 HARUKA】直達關西機場 T1（75–80分，海外優惠指定席約 2,200円）。",
-          "若 JR 大誤點或停駛，直接到京都站八條口改搭「關空利木津巴士」（85–90分，2,600円）。"
+          "<b>方案 A（JR HARUKA，2,850円/人）</b>：最晚 09:00 出發，JR 稻荷搭 2 站到京都站（150円），搭大電梯穿過自由通路，依 LED 看板找月台（多為 30 號）搭 10:00 前後 HARUKA（2026/11 新優惠指定席 2,700円），約 11:20 抵 T1。",
+          "<b>方案 B（10 人座海獅包車，約 5,000–6,500円/人）</b>：整車約 3.5–4.5 萬円 ÷ 7 人，09:30 蘭花邸門口上車直達 T1 4F 出境門口（約 11:00–11:15 到），免搬行李轉車。",
+          "<b>鐵路停駛備案（利木津巴士，2,950円/人）</b>：至京都站八條口 H2 站牌搭車（最新票價 2,800円，全車預約制，85–90 分）。"
         ],
         photos: ["images/platform_kyoto_haruka.jpg", "images/train_haruka.jpg", "images/platform_kix.jpg"],
         videos: [
